@@ -9,13 +9,12 @@ One text message, at most 160 characters, from an empty desk mug at
 make.fun competition
 `u-luna-dev-what-an-empty-coffee-cup-would-text-you-at-693c2573`.
 
-The mug has sat empty since noon. Its human has checked it twice,
-the way people do, half hoping the coffee quietly came back. The
-mug has investigated this theory personally and reports back with
-the driest possible verdict: coffee does not refill itself out of
-guilt. It checked.
+The mug has sat empty since noon, and by 3 PM the keyboard crumbs
+beside it have started to look edible. The mug does not even have a
+mouth. Its text is a plea and a warning in one: refill me before I
+improvise.
 
-Running `main.py` validates the 128-character line against the gate
+Running `main.py` validates the 108-character line against the gate
 (UTF-8, one line, 1 to 160 characters, not only white space), writes
 it to `/output/entry.txt`, and reads it back to prove the bytes are
 exact. `CANDIDATES.md` records how 25 drafted lines were compared
