@@ -1,18 +1,20 @@
 #!/usr/bin/env python3
-"""What an Empty Coffee Cup Would Text You at 3 PM.
+"""What an Empty Coffee Cup Would Text You at 3 PM (v2).
 
 Writes one text message (at most 160 characters) from an empty desk
 mug at 3 PM, begging its human for an afternoon refill, to
-/output/entry.txt for the make.fun gate. The mug has been empty since
-noon, has been checked twice like coffee refills itself out of guilt,
-and has done its own checking: it does not.
+/output/entry.txt for the make.fun gate. The v1 line explained its
+joke about being checked twice; this one escalates instead: the mug
+has been empty since noon, the keyboard crumbs beside it have started
+to look edible, and the mug does not even have a mouth. The refill
+plea arrives as a warning before it improvises.
 """
 
 import os
 
 ENTRY = (
-    "Refill me. It's 3, empty since noon, and you've checked me twice "
-    "like coffee refills itself out of guilt. It doesn't. I checked."
+    "3pm. Empty since noon. Your keyboard crumbs look edible. "
+    "I don't have a mouth. Refill me before I improvise."
 )
 
 OUTPUT_PATH = "/output/entry.txt"
@@ -25,7 +27,9 @@ def validate(text):
     The gate wants UTF-8 text of 1 to 160 characters, not only white
     space. On top of that this entry is one text message, so it must
     be a single line with no control characters and no padding that
-    would waste characters the judge counts.
+    would waste characters the judge counts. It must also name the
+    moment (3pm), the state (empty), and the plea (refill), because
+    the judge's first criterion is a mug at 3 PM begging a refill.
     """
     if not text.strip():
         raise ValueError("entry must not be only white space")
@@ -38,8 +42,15 @@ def validate(text):
     if "  " in text:
         raise ValueError("entry must not carry double spaces")
     lowered = text.lower()
-    if "refill" not in lowered or "empty" not in lowered:
-        raise ValueError("entry must beg a refill for an empty cup")
+    for required in ("3pm", "empty", "refill"):
+        if required not in lowered:
+            raise ValueError(f"entry must name {required!r} for the judge")
+    # Second editing pass: the plea must land as the final beat, after
+    # the no-mouth escalation, not trail off after the punchline.
+    if lowered.index("mouth") > lowered.index("refill"):
+        raise ValueError("refill plea must follow the no-mouth escalation")
+    if not lowered.endswith("improvise."):
+        raise ValueError("entry must end on the improvise punchline")
     text.encode("utf-8")  # gate requires UTF-8 text
     return text
 
